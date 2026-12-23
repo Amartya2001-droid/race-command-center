@@ -10,3 +10,11 @@ explicit server-managed access grants, persistent atomic per-user and project qu
 reservation, bounded streamed request bodies and numeric telemetry ranges, trusted
 driver identifiers (never arbitrary instructions), prediction output allowlists and
 an independently tested deployment configuration. Use synthetic telemetry in tests.
+
+Protected handler now has synthetic verification for authorization, explicit grant,
+atomic quota-reservation interface, 32 KiB streamed body limit, bounded telemetry
+and fixed output labels (no model-supplied text or unrecognized drivers). Existing
+AI coverage gate remains 100% for lines, branches, statements and functions.
+Production index intentionally supplies no access adapters. Verified Supabase
+identity/grant lookup and durable per-user/global quota backend are mandatory
+before enabling paid inference; no production settings or deployment were changed.
