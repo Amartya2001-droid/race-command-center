@@ -1,6 +1,6 @@
 import { denoRuntime } from "./runtime.ts";
-import { createRiskHandler } from "./handler.ts";
-import { createOpenAIProvider } from "./openai.ts";
+import { createProtectedRiskHandler } from "./access.ts";
 
-// Startup needs no key: preflight and missing-configuration responses still work.
-denoRuntime().serve(createRiskHandler(createOpenAIProvider()));
+// Keep paid inference disabled until real verified identity, server grants and
+// persistent quota reservation are wired and independently validated.
+denoRuntime().serve(createProtectedRiskHandler());

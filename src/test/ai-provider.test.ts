@@ -53,3 +53,19 @@ test('production entrypoint starts without a key and serves preflight using only
   expect((await handler(new Request('http://test/risk', { method: 'OPTIONS' }))).status).toBe(200);
   expect(fetcher).not.toHaveBeenCalled();
 });
+
+test('production handler cannot invoke paid AI even with configured credentials', async () => {
+  const serve = vi.fn();
+  const get = vi.fn().mockReturnValue(environmentMarker);
+  const fetcher = vi.fn();
+  vi.stubGlobal('Deno', { env: { get }, serve });
+  vi.stubGlobal('fetch', fetcher);
+  await import('../../supabase/functions/race-risk-analysis/index');
+  const handler = serve.mock.calls[0][0];
+  const response = await handler(new Request('http://test/risk', { method: 'POST',
+    headers: { Authorization: 'Bearer mock' }, body: '{}' }));
+  expect(response.status).toBe(503);
+  expect((await response.json()).predictions).toEqual([]);
+  expect(fetcher).not.toHaveBeenCalled();
+  expect(get).not.toHaveBeenCalled();
+});

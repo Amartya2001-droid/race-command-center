@@ -12,4 +12,4 @@ enabled = true
 site_url = "http://localhost:3000"
 
 [functions.race-risk-analysis]
-verify_jwt = false
+verify_jwt = true
